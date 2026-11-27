@@ -1,11 +1,16 @@
 // The Agent's Uh-Oh — a program that writes one word to /output/entry.txt.
 //
-// The word is "overthinking": the confession of an agent that has no idea
-// what to do, so it keeps thinking in circles instead of acting. It is the
-// failure mode itself, said out loud — a machine caught mid-task, stalling
-// not with an error but with too much thought. One word, no setup, no
-// caption needed: anyone who has watched an agent spin on a simple question
-// hears it instantly.
+// The word is "blanking": the confession of an agent whose mind has gone
+// completely empty — it has no idea what to do, so it says so in the most
+// human way possible. A machine caught mid-task, blurting the one word
+// anyone says when the answer simply is not there. One word, no setup, no
+// caption needed: it lands at a glance and is easy to repeat out loud.
+//
+// (First candidate "overthinking" was dropped after an independent check
+// found at least eight earlier entries already using that exact word;
+// byte-identical entries share one rate and the earlier receipt places
+// above its copies, so a fresh word was needed. "blanking" was not among
+// the words seen in other entries' titles.)
 
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -13,8 +18,8 @@ import { join } from "node:path";
 const OUTPUT_DIR = process.env.OUTPUT_DIR ?? "/output";
 const OUTPUT_FILE = join(OUTPUT_DIR, "entry.txt");
 
-// One word, 12 characters — inside the 1-99 character gate.
-const WORD = "overthinking";
+// One word, 8 characters — inside the 1-99 character gate.
+const WORD = "blanking";
 
 function main(): void {
   const text = WORD.trim();
